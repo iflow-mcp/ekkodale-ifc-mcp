@@ -1,0 +1,101 @@
+{
+  "instructions": [
+    {
+      "question": "What are the walls of this IFC?",
+      "entity": "IfcWall"
+    },
+    {
+      "question": "What are the floors of this IFC that are each at least 25qm?",
+      "entity": "IfcSlab",
+      "filter": [
+        {
+          "property_name": "PredefinedType",
+          "valid_values": ["FLOOR"]
+        },
+        {
+          "property_name": "NetArea",
+          "min": 25
+        }
+      ]
+    },
+    {
+      "question": "How many doors are there in the building?",
+      "entity": "IfcDoor"
+    },
+    {
+      "question": "What is the total area of the walls?",
+      "entity": "IfcWall",
+      "aggregation": "sum",
+      "attribute": "NetSideArea"
+    },
+    {
+      "question": "What are the walls of this IFC with Bauteilart Innen?",
+      "entity": "IfcWall",
+      "filter": [
+        {
+          "property_name": "Bauteilart",
+          "valid_substring": "Innen"
+        }
+      ]
+    },
+    {
+      "question": "What is the total area of all the floors that are each at least 15 square meters?",
+      "entity": "IfcSlab",
+      "filter": [
+        {
+          "property_name": "PredefinedType",
+          "valid_values": ["FLOOR"]
+        },
+        {
+          "property_name": "NetArea",
+          "min": 15
+        }
+      ],
+      "aggregation": "sum",
+      "attribute": "NetArea"
+    },
+    {
+      "question": "What are the chimneys in this IFC?",
+      "entity": "IfcChimney"
+    },
+    {
+      "question": "What are the walls of this IFC with at least 10qm?",
+      "entity": "IfcWall",
+      "filter": [
+        {
+          "property_name": "NetSideArea",
+          "min": 10
+        }
+      ]
+    },
+    {
+      "question": "What are the windows of this IFC?",
+      "entity": "IfcWindow"
+    },
+    {
+      "question": "What is the biggest window in this IFC?",
+      "entity": "IfcWindow",
+      "aggregation": "max",
+      "attribute": "Area"
+    },
+    {
+      "question": "How many tables are there in the building?",
+      "entity": "IfcFurniture",
+      "filter": [
+        {
+          "property_name": "PredefinedType",
+          "valid_values": ["TABLE"]
+        }
+      ],
+      "aggregation": "count"
+    },
+    {
+      "question": "What is the distribution of the furniture types in the storey of the building?",
+      "entity": "IfcFurniture"
+    },
+    {
+      "question": "What are the types of ramps in this IFC?",
+      "entity": "IfcRamp"
+    }
+  ]
+}
