@@ -1,4 +1,5 @@
-from typing import Any, Dict, NotRequired, TypedDict, List, Union
+from typing import Any, Dict, List, Union
+from typing_extensions import NotRequired, TypedDict
 
 class PropertyFilterDict(TypedDict):
     property_name: str
